@@ -58,12 +58,12 @@ class ConversationHistoryCompactor:
         recent_turns = turns[-self._overlap_turns :]
 
         highlights = [
-            f"- {t.get('role', 'user')}: {t.get('content', '').strip()[:120]}"
-            for t in older_turns
+            f"- {t.get('role', 'user')}: {t.get('content', '').strip()[:40]}"
+            for t in older_turns[-4:]
         ]
         summary_text = (
-            "[COMPACTED_HISTORY_SUMMARY] Earlier conversation decisions:\n"
-            + "\n".join(highlights[:10])
+            f"[COMPACTED_SUMMARY ({len(older_turns)} turns)]\n"
+            + "\n".join(highlights)
         )
         compacted_turns = [{"role": "system", "content": summary_text}, *recent_turns]
         tokens_after = self.estimate_tokens(compacted_turns)
