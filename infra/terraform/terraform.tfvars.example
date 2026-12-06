@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (gitignored) and populate with your sandbox project ID.
+project_id                = "your-gcp-project-id"
+region                    = "us-central1"
+firestore_location        = "nam5"
+agent_service_account_id  = "voyage-concierge-sa"
+booking_partner_secret_id = "voyage-booking-partner-api-key"
